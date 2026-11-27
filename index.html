@@ -1,0 +1,2388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DUA PEMIMPIN AGUNG — Petualangan Kuis Sejarah Islam</title>
+  <!-- Google Fonts ramah anak SD: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            skyAdventure: {
+              50: '#F0F9FF',
+              100: '#E0F2FE',
+              200: '#BAE6FD',
+              500: '#0EA5E9',
+              600: '#0284C7',
+              700: '#0369A1',
+            },
+            emeraldAdventure: {
+              50: '#ECFDF5',
+              100: '#D1FAE5',
+              500: '#10B981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065F46',
+            },
+            goldAdventure: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              300: '#FCD34D',
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+            },
+            creamBase: '#FFFDF5',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #FFFDF5;
+      background-image:
+        radial-gradient(circle at 10% 15%, rgba(14, 165, 233, 0.12) 0%, transparent 35%),
+        radial-gradient(circle at 90% 10%, rgba(245, 158, 11, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 80% 88%, rgba(16, 185, 129, 0.12) 0%, transparent 40%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23059669' fill-opacity='0.04'%3E%3Cpath d='M30 0l6.5 13.5L50 20l-13.5 6.5L30 40l-6.5-13.5L10 20l13.5-6.5z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      color: #1E293B;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-heading {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Animasi lembut ramah anak */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
+      50% { box-shadow: 0 0 0 12px rgba(245, 158, 11, 0); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.18) rotate(8deg); }
+    }
+
+    .animate-float {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    .animate-pulse-glow {
+      animation: pulseGlow 2.4s infinite;
+    }
+
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-star {
+      animation: starTwinkle 2s ease-in-out infinite;
+    }
+
+    /* Tombol 3D Playful untuk Anak & IFP Touch Screen */
+    .btn-adventure {
+      min-height: 54px;
+      transition: all 0.16s ease;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.16);
+      user-select: none;
+    }
+
+    .btn-adventure:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-adventure:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.16);
+    }
+
+    .btn-adventure:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Kartu Pilihan Jawaban */
+    .option-card {
+      min-height: 64px;
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      border-width: 3px;
+    }
+
+    .option-card:hover {
+      transform: translateY(-2px);
+      border-color: #0EA5E9;
+      background-color: #F0F9FF;
+    }
+
+    .option-card.selected {
+      background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+      border-color: #059669;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.18);
+    }
+
+    /* Canvas Confetti */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Scrollbar halus */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FEF3C7;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #10B981;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between selection:bg-amber-200 selection:text-emerald-900">
+
+  <!-- Canvas Confetti untuk Hasil Sangat Hebat -->
+  <canvas id="confettiCanvas" class="hidden"></canvas>
+
+  <!-- ==================== NAVBAR / HEADER GLOBAL ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-4 border-amber-400 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <!-- Identitas Website -->
+      <button type="button" onclick="confirmGoHome()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-sky-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform shrink-0">
+          <!-- Ikon Lentera & Buku Cahaya SVG -->
+          <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 4L21 9H15L18 4Z" fill="#FBBF24"/>
+            <rect x="11" y="9" width="14" height="18" rx="4" fill="#FEF3C7" stroke="#FBBF24" stroke-width="2"/>
+            <path d="M18 12L19.8 15.6L23.8 16.2L20.9 19L21.6 23L18 21.1L14.4 23L15.1 19L12.2 16.2L16.2 15.6L18 12Z" fill="#F59E0B"/>
+            <rect x="13" y="27" width="10" height="4" rx="2" fill="#FBBF24"/>
+          </svg>
+        </div>
+        <div>
+          <span class="block font-heading font-bold text-base sm:text-xl text-emerald-800 leading-tight tracking-wide">
+            DUA PEMIMPIN AGUNG
+          </span>
+          <span class="hidden sm:block text-xs font-bold text-sky-700">
+            Petualangan Kuis Sejarah Keteladanan Abu Bakar &amp; Umar bin Khattab
+          </span>
+        </div>
+      </button>
+
+      <!-- Kontrol Navigasi Cepat & Tombol Suara ON/OFF -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Badge Nama Siswa (tampil setelah mulai) -->
+        <div id="headerStudentBadge" class="hidden md:flex items-center gap-2 bg-sky-50 border-2 border-sky-200 px-3.5 py-1.5 rounded-2xl">
+          <span class="text-lg">🧭</span>
+          <span id="headerStudentName" class="font-bold text-sm text-sky-900 max-w-[140px] truncate">Petualang</span>
+        </div>
+
+        <!-- Tombol Peta Level (tampil saat mode kuis) -->
+        <button id="headerMapBtn" type="button" onclick="navigateTo('levels')" class="hidden items-center gap-1.5 px-3 sm:px-4 py-2 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-900 font-bold text-xs sm:text-sm transition">
+          <span>🗺️</span>
+          <span>Peta Level</span>
+        </button>
+
+        <!-- Tombol Toggle Suara ON/OFF -->
+        <button id="soundToggleBtn" type="button" onclick="toggleSound()" aria-label="Pengaturan Suara" class="flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-400 text-emerald-800 font-bold text-xs sm:text-sm transition">
+          <span id="soundIcon" class="text-base sm:text-lg">🔊</span>
+          <span id="soundLabel" class="hidden sm:inline">Suara: ON</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== KONTEN UTAMA SPA ==================== -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
+
+    <!-- ==========================================================
+         VIEW 1: HALAMAN PEMBUKA (HOME)
+         ========================================================== -->
+    <section id="viewHome" class="animate-pop">
+      <div class="bg-white rounded-3xl border-4 border-amber-300 shadow-xl overflow-hidden">
+        <!-- Banner Atas Bernuansa Langit & Zamrud -->
+        <div class="bg-gradient-to-r from-sky-600 via-emerald-600 to-teal-700 text-white px-5 sm:px-10 py-6 sm:py-8 relative overflow-hidden">
+          <!-- Ornamen Bintang Dekoratif -->
+          <div class="absolute top-3 right-6 text-amber-300 opacity-80 text-2xl animate-star">✦</div>
+          <div class="absolute bottom-3 left-8 text-amber-200 opacity-70 text-xl animate-star">✦</div>
+
+          <div class="relative z-10 text-center max-w-3xl mx-auto">
+            <span class="inline-flex items-center gap-2 bg-amber-400 text-emerald-950 font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full shadow mb-3 uppercase tracking-wider">
+              ✨ Islamic Educational Adventure Game ✨
+            </span>
+            <h1 class="font-heading text-3xl sm:text-5xl font-bold tracking-tight drop-shadow-sm mb-2">
+              KETELADANAN ABU BAKAR DAN UMAR
+            </h1>
+            <p class="text-sky-100 text-base sm:text-xl font-bold">
+              DUA PEMIMPIN AGUNG — Petualangan Kuis Sejarah Kisah Keteladan Abu Bakar dan Umar Bin Khattab.
+            </p>
+          </div>
+        </div>
+
+        <!-- Isi Utama Halaman Pembuka -->
+        <div class="p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          <!-- Kolom Kiri: Ilustrasi Edukatif & Sambutan -->
+          <div class="lg:col-span-6 flex flex-col items-center text-center">
+            <!-- Ilustrasi SVG Edukatif & Santun Suasana Kota Sejarah Islam Awal -->
+            <div class="w-full max-w-md bg-gradient-to-b from-sky-100 via-amber-50 to-amber-100 rounded-3xl border-4 border-sky-200 p-4 shadow-inner mb-5 animate-float">
+              <svg viewBox="0 0 420 230" class="w-full h-auto rounded-2xl" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi suasana sejarah Islam awal dengan kubah masjid, menara, bukit pasir, pohon kurma, dan cahaya ilmu">
+                <!-- Langit & Cahaya Matahari Pagi -->
+                <rect width="420" height="230" rx="16" fill="url(#skyGrad)"/>
+                <circle cx="335" cy="56" r="32" fill="#FDE68A" opacity="0.75"/>
+                <circle cx="335" cy="56" r="21" fill="#FBBF24"/>
+                <!-- Bintang & Bulan Sabit Halus -->
+                <path d="M78 36C72 38 68 44 68 51C68 59 75 66 83 66C88 66 92 64 95 60C92 61 89 61 86 60C79 58 75 50 77 43C78 40 79 38 78 36Z" fill="#F59E0B"/>
+                <circle cx="104" cy="43" r="2.5" fill="#F59E0B"/>
+                <circle cx="145" cy="30" r="2" fill="#0284C7" opacity="0.5"/>
+
+                <!-- Bukit Gurun Latar Belakang -->
+                <path d="M0 165Q95 125 190 160T420 150V230H0V165Z" fill="#FCD34D"/>
+                <path d="M0 180Q130 148 255 178T420 168V230H0V180Z" fill="#F59E0B" opacity="0.55"/>
+
+                <!-- Siluet Arsitektur Masjid & Kota Sejarah Abad ke-7 (Santun tanpa wajah tokoh) -->
+                <!-- Menara Kiri -->
+                <rect x="115" y="88" width="18" height="82" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+                <path d="M112 88L124 68L136 88H112Z" fill="#059669"/>
+                <circle cx="124" cy="64" r="3" fill="#F59E0B"/>
+
+                <!-- Bangunan Utama & Kubah Zamrud -->
+                <rect x="142" y="116" width="136" height="56" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+                <path d="M168 116C168 86 252 86 252 116H168Z" fill="#059669" stroke="#047857" stroke-width="2"/>
+                <path d="M210 76V88" stroke="#D97706" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="210" cy="74" r="4" fill="#F59E0B"/>
+
+                <!-- Lengkungan Pintu Gerbang Islami -->
+                <path d="M196 172V142C196 133 224 133 224 142V172H196Z" fill="#0284C7"/>
+                <path d="M160 172V148C160 142 178 142 178 148V172H160Z" fill="#38BDF8"/>
+                <path d="M242 172V148C242 142 260 142 260 148V172H242Z" fill="#38BDF8"/>
+
+                <!-- Menara Kanan -->
+                <rect x="287" y="88" width="18" height="82" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+                <path d="M284 88L296 68L308 88H284Z" fill="#059669"/>
+                <circle cx="296" cy="64" r="3" fill="#F59E0B"/>
+
+                <!-- Pohon Kurma Kiri & Kanan -->
+                <path d="M55 182Q60 145 54 115" stroke="#92400E" stroke-width="6" stroke-linecap="round"/>
+                <path d="M54 115C38 108 26 115 22 124M54 115C40 100 28 100 20 106M54 115C68 102 80 105 86 114M54 115C70 112 80 120 82 128" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+
+                <path d="M366 184Q360 148 366 118" stroke="#92400E" stroke-width="6" stroke-linecap="round"/>
+                <path d="M366 118C350 110 338 117 334 126M366 118C352 103 340 103 332 109M366 118C380 105 392 108 398 117M366 118C382 115 392 123 394 131" stroke="#10B981" stroke-width="4" stroke-linecap="round"/>
+
+                <!-- Buku Cahaya Peradaban di Bagian Depan -->
+                <g transform="translate(174, 178)">
+                  <path d="M0 8Q18 0 36 8Q54 0 72 8V32Q54 24 36 32Q18 24 0 32V8Z" fill="#FFFFFF" stroke="#059669" stroke-width="2.5"/>
+                  <line x1="36" y1="8" x2="36" y2="32" stroke="#F59E0B" stroke-width="2"/>
+                </g>
+
+                <defs>
+                  <linearGradient id="skyGrad" x1="210" y1="0" x2="210" y2="180" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#BAE6FD"/>
+                    <stop offset="1" stop-color="#FEF3C7"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+
+            <!-- Kotak Sambutan Hangat -->
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 sm:p-5 shadow-sm w-full">
+              <p class="font-heading text-lg sm:text-xl font-bold text-emerald-800 mb-1">
+                "Selamat datang, Petualang Cilik!
+              </p>
+              <p class="text-slate-700 font-semibold text-base sm:text-lg leading-relaxed">
+                Siapkah kamu menjelajahi kisah Keteladanan Dua Pemimpin Agung?"
+              </p>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Form Nama Peserta Didik, Tombol Mulai & Petunjuk -->
+          <div class="lg:col-span-6 space-y-5">
+            <!-- Form Input Nama Peserta Didik -->
+            <div class="bg-sky-50 border-3 border-sky-300 rounded-3xl p-5 sm:p-6 shadow-sm">
+              <label for="studentNameInput" class="block font-heading text-lg sm:text-xl font-bold text-sky-900 mb-2">
+                🧑‍🚀 Masukkan Nama Lengkapmu Dulu, Yuk!
+              </label>
+              <div class="relative">
+                <input
+                  id="studentNameInput"
+                  type="text"
+                  maxlength="45"
+                  placeholder="Contoh: Aisyah Putri / Ahmad Fadil"
+                  oninput="clearNameError()"
+                  onkeydown="if(event.key === 'Enter') startAdventure()"
+                  class="w-full px-4 py-3.5 sm:py-4 rounded-2xl bg-white border-3 border-sky-300 focus:border-emerald-500 focus:outline-none text-base sm:text-lg font-bold text-slate-800 placeholder:text-slate-400 shadow-inner"
+                />
+              </div>
+              <!-- Pesan Validasi Ramah Jika Kosong -->
+              <p id="nameErrorMsg" class="hidden mt-2 text-sm sm:text-base font-bold text-rose-600 bg-rose-50 border border-rose-200 px-3.5 py-2 rounded-xl">
+                ⚠️ Isi namamu terlebih dahulu ya, Petualang Cilik, sebelum memulai petualangan!
+              </p>
+
+              <!-- Tombol MULAI PETUALANGAN -->
+              <button
+                type="button"
+                onclick="startAdventure()"
+                class="btn-adventure animate-pulse-glow mt-4 w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-heading font-bold text-xl sm:text-2xl tracking-wide flex items-center justify-center gap-3 cursor-pointer"
+              >
+                <span>🚀</span>
+                <span>MULAI PETUALANGAN</span>
+              </button>
+            </div>
+
+            <!-- Kotak Petunjuk Pengerjaan -->
+            <div class="bg-emerald-50/90 border-2 border-emerald-200 rounded-3xl p-5">
+              <h2 class="font-heading text-lg sm:text-xl font-bold text-emerald-900 mb-3 flex items-center gap-2">
+                <span>📜</span>
+                <span>Petunjuk Pengerjaan Petualangan:</span>
+              </h2>
+              <ul class="space-y-2.5 text-slate-700 font-semibold text-sm sm:text-base">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-7 h-7 rounded-full bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  <span>Bacalah setiap pertanyaan dengan teliti.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-7 h-7 rounded-full bg-sky-600 text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  <span>Pilih satu jawaban yang paling tepat.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-7 h-7 rounded-full bg-amber-500 text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">3</span>
+                  <span>Kerjakan soal sesuai tingkat kesulitannya (Level 1, Level 2, dan Level 3).</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-7 h-7 rounded-full bg-teal-600 text-white font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">4</span>
+                  <span>Kerjakan dengan jujur, teliti, dan penuh semangat.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         VIEW 2: HALAMAN PILIHAN LEVEL / PETA PETUALANGAN
+         ========================================================== -->
+    <section id="viewLevels" class="hidden animate-pop space-y-6">
+      <!-- Kartu Profil Petualang & Progres Total -->
+      <div class="bg-white rounded-3xl border-4 border-sky-300 p-5 sm:p-7 shadow-lg flex flex-col md:flex-row items-center justify-between gap-5">
+        <div class="flex items-center gap-4 text-center md:text-left flex-col sm:flex-row">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-500 flex items-center justify-center text-3xl shadow-md shrink-0">
+            🏅
+          </div>
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-700 bg-sky-100 px-3 py-1 rounded-full">
+              Peta Petualangan Sejarah Islam
+            </span>
+            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-800 mt-1">
+              Halo, <span id="levelStudentName" class="text-emerald-700">Petualang Cilik</span>!
+            </h2>
+            <p class="text-slate-600 font-semibold text-sm sm:text-base">
+              Pilih level petualangan di bawah ini untuk mulai atau melanjutkan mengerjakan 36 soal!
+            </p>
+          </div>
+        </div>
+
+        <!-- Ringkasan Progres Keseluruhan -->
+        <div class="w-full md:w-72 bg-amber-50 border-2 border-amber-300 rounded-2xl p-4">
+          <div class="flex justify-between items-center font-bold text-sm text-amber-950 mb-1.5">
+            <span>Total Soal Dijawab</span>
+            <span id="totalAnsweredBadge" class="text-emerald-700 font-extrabold text-base">0 / 36</span>
+          </div>
+          <div class="w-full h-4 bg-amber-200 rounded-full overflow-hidden">
+            <div id="totalLevelProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-sky-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <p class="text-xs font-bold text-slate-600 mt-2 text-right">
+            Skor Maksimal: <span class="text-amber-700">540 Poin</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Kartu Level Kuis -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- LEVEL 1 — MUDAH -->
+        <div onclick="jumpToQuestion(0)" class="cursor-pointer group bg-white rounded-3xl border-4 border-emerald-400 hover:border-emerald-600 p-6 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1.5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs sm:text-sm">
+                LEVEL 1 – MUDAH
+              </span>
+              <span class="text-3xl group-hover:scale-110 transition-transform">🕌</span>
+            </div>
+            <h3 class="font-heading text-xl sm:text-2xl font-bold text-slate-800 mb-1">
+              Gerbang Awal Petualangan
+            </h3>
+            <p class="text-slate-600 font-semibold text-sm mb-4">
+              Mengenal masa awal kepemimpinan Abu Bakar Ash-Shiddiq dan Umar bin Khattab.
+            </p>
+            <div class="bg-emerald-50 rounded-2xl p-3.5 space-y-1.5 text-sm font-bold text-emerald-900 mb-4">
+              <div class="flex justify-between">
+                <span>📝 Nomor Soal:</span>
+                <span>Nomor 1 – 12</span>
+              </div>
+              <div class="flex justify-between">
+                <span>⭐ Poin per Benar:</span>
+                <span>10 Poin</span>
+              </div>
+              <div class="flex justify-between">
+                <span>🏆 Maksimal Skor:</span>
+                <span>120 Poin</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-extrabold text-slate-700 mb-1">
+              <span>Progres Level 1</span>
+              <span id="lvl1CountText">0 / 12 Selesai</span>
+            </div>
+            <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden mb-4">
+              <div id="lvl1ProgressBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <button type="button" class="btn-adventure w-full py-3 px-4 rounded-2xl bg-emerald-600 text-white font-heading font-bold text-base sm:text-lg">
+              Masuk Level 1 →
+            </button>
+          </div>
+        </div>
+
+        <!-- LEVEL 2 — SEDANG -->
+        <div onclick="jumpToQuestion(12)" class="cursor-pointer group bg-white rounded-3xl border-4 border-sky-400 hover:border-sky-600 p-6 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1.5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3.5 py-1.5 rounded-full bg-sky-100 text-sky-800 font-extrabold text-xs sm:text-sm">
+                LEVEL 2 – SEDANG
+              </span>
+              <span class="text-3xl group-hover:scale-110 transition-transform">📜</span>
+            </div>
+            <h3 class="font-heading text-xl sm:text-2xl font-bold text-slate-800 mb-1">
+              Menjelajahi Jejak Dakwah
+            </h3>
+            <p class="text-slate-600 font-semibold text-sm mb-4">
+              Menelusuri pengumpulan Al-Qur'an, Perang Riddah, Diwan, hingga Baitulmal.
+            </p>
+            <div class="bg-sky-50 rounded-2xl p-3.5 space-y-1.5 text-sm font-bold text-sky-900 mb-4">
+              <div class="flex justify-between">
+                <span>📝 Nomor Soal:</span>
+                <span>Nomor 13 – 24</span>
+              </div>
+              <div class="flex justify-between">
+                <span>⭐ Poin per Benar:</span>
+                <span>15 Poin</span>
+              </div>
+              <div class="flex justify-between">
+                <span>🏆 Maksimal Skor:</span>
+                <span>180 Poin</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-extrabold text-slate-700 mb-1">
+              <span>Progres Level 2</span>
+              <span id="lvl2CountText">0 / 12 Selesai</span>
+            </div>
+            <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden mb-4">
+              <div id="lvl2ProgressBar" class="h-full bg-sky-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <button type="button" class="btn-adventure w-full py-3 px-4 rounded-2xl bg-sky-600 text-white font-heading font-bold text-base sm:text-lg">
+              Masuk Level 2 →
+            </button>
+          </div>
+        </div>
+
+        <!-- LEVEL 3 — SULIT -->
+        <div onclick="jumpToQuestion(24)" class="cursor-pointer group bg-white rounded-3xl border-4 border-amber-400 hover:border-amber-600 p-6 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1.5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs sm:text-sm">
+                LEVEL 3 – SULIT
+              </span>
+              <span class="text-3xl group-hover:scale-110 transition-transform">👑</span>
+            </div>
+            <h3 class="font-heading text-xl sm:text-2xl font-bold text-slate-800 mb-1">
+              Tantangan Petualang Sejarah Islam
+            </h3>
+            <p class="text-slate-600 font-semibold text-sm mb-4">
+              Menganalisis hikmah keteladanan keteguhan, keadilan, dan penerapan di sekolah.
+            </p>
+            <div class="bg-amber-50 rounded-2xl p-3.5 space-y-1.5 text-sm font-bold text-amber-950 mb-4">
+              <div class="flex justify-between">
+                <span>📝 Nomor Soal:</span>
+                <span>Nomor 25 – 36</span>
+              </div>
+              <div class="flex justify-between">
+                <span>⭐ Poin per Benar:</span>
+                <span>20 Poin</span>
+              </div>
+              <div class="flex justify-between">
+                <span>🏆 Maksimal Skor:</span>
+                <span>240 Poin</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-extrabold text-slate-700 mb-1">
+              <span>Progres Level 3</span>
+              <span id="lvl3CountText">0 / 12 Selesai</span>
+            </div>
+            <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden mb-4">
+              <div id="lvl3ProgressBar" class="h-full bg-amber-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <button type="button" class="btn-adventure w-full py-3 px-4 rounded-2xl bg-amber-500 text-emerald-950 font-heading font-bold text-base sm:text-lg">
+              Masuk Level 3 →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigasi Bawah Peta Level -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button type="button" onclick="confirmGoHome()" class="btn-adventure px-5 py-3 rounded-2xl bg-white border-2 border-slate-300 text-slate-700 font-bold text-base">
+          ← Kembali ke Beranda
+        </button>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" onclick="continueQuiz()" class="btn-adventure px-6 py-3 rounded-2xl bg-emerald-600 text-white font-heading font-bold text-base sm:text-lg">
+            ▶️ Lanjutkan Mengerjakan Soal
+          </button>
+          <button type="button" onclick="openFinishModal()" class="btn-adventure px-6 py-3 rounded-2xl bg-amber-500 text-emerald-950 font-heading font-bold text-base sm:text-lg">
+            🏁 Selesaikan Kuis
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         VIEW 3: HALAMAN SOAL INTERAKTIF (1 SOAL PER HALAMAN)
+         ========================================================== -->
+    <section id="viewQuiz" class="hidden animate-pop space-y-5">
+      <!-- Bar Status & Progres Atas -->
+      <div class="bg-white rounded-3xl border-3 border-sky-200 p-4 sm:p-5 shadow-md">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="quizLevelBadge" class="px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs sm:text-sm">
+              LEVEL 1 – MUDAH (+10 Poin)
+            </span>
+            <span id="quizThemeBadge" class="hidden sm:inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-bold text-xs">
+              Gerbang Awal Petualangan
+            </span>
+          </div>
+          <div class="font-bold text-sm sm:text-base text-slate-700">
+            Terjawab: <span id="quizAnsweredCounter" class="text-emerald-700 font-extrabold">0/36</span>
+          </div>
+        </div>
+
+        <!-- Progress Bar Pengerjaan -->
+        <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+          <div id="quizProgressBar" class="h-full bg-gradient-to-r from-sky-500 via-emerald-500 to-amber-400 transition-all duration-300" style="width: 2.7%"></div>
+        </div>
+      </div>
+
+      <!-- Grid Layout: Kartu Soal Utama + Navigator Nomor Soal -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Kartu Soal & Pilihan Jawaban (8 Kolom di Desktop) -->
+        <div class="lg:col-span-8 bg-white rounded-3xl border-4 border-amber-300 p-5 sm:p-8 shadow-xl">
+          <!-- Nomor Soal -->
+          <div class="flex items-center justify-between mb-4">
+            <span class="inline-flex items-center gap-2 bg-sky-600 text-white font-heading font-bold text-base sm:text-lg px-4 py-1.5 rounded-2xl shadow-sm">
+              <span>❓</span>
+              <span id="questionNumberLabel">Soal 1 dari 36</span>
+            </span>
+            <span id="questionPointLabel" class="font-extrabold text-sm sm:text-base text-amber-600 bg-amber-50 border border-amber-300 px-3 py-1 rounded-xl">
+              Nilai: 10 Poin
+            </span>
+          </div>
+
+          <!-- Teks Pertanyaan -->
+          <div class="bg-creamBase border-2 border-amber-200 rounded-2xl p-4 sm:p-6 mb-6">
+            <p id="questionText" class="text-lg sm:text-2xl font-bold text-slate-800 leading-relaxed">
+              Memuat pertanyaan...
+            </p>
+          </div>
+
+          <!-- 4 Kartu Pilihan Jawaban A, B, C, D -->
+          <div id="optionsContainer" class="space-y-3.5">
+            <!-- Di-render dinamis oleh JS -->
+          </div>
+
+          <!-- Tombol Navigasi Bawah Soal -->
+          <div class="mt-7 pt-5 border-t-2 border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <button
+              id="prevBtn"
+              type="button"
+              onclick="prevQuestion()"
+              class="btn-adventure px-5 sm:px-6 py-3.5 rounded-2xl bg-sky-100 hover:bg-sky-200 border-2 border-sky-400 text-sky-900 font-heading font-bold text-base sm:text-lg flex items-center gap-2"
+            >
+              <span>⬅️</span>
+              <span>SEBELUMNYA</span>
+            </button>
+
+            <div class="flex items-center gap-3 ml-auto">
+              <button
+                id="nextBtn"
+                type="button"
+                onclick="nextQuestion()"
+                class="btn-adventure px-6 sm:px-7 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-bold text-base sm:text-lg flex items-center gap-2"
+              >
+                <span>BERIKUTNYA</span>
+                <span>➡️</span>
+              </button>
+
+              <button
+                id="finishBtn"
+                type="button"
+                onclick="openFinishModal()"
+                class="hidden btn-adventure px-6 sm:px-7 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-emerald-950 font-heading font-bold text-base sm:text-lg items-center gap-2"
+              >
+                <span>🏁</span>
+                <span>SELESAIKAN KUIS</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Indikator Nomor Soal 1–36 (4 Kolom di Desktop) -->
+        <aside class="lg:col-span-4 bg-white rounded-3xl border-3 border-emerald-200 p-4 sm:p-5 shadow-md">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-heading font-bold text-base sm:text-lg text-emerald-900 flex items-center gap-1.5">
+              <span>🧭</span>
+              <span>Navigasi 36 Soal</span>
+            </h3>
+            <button type="button" onclick="openFinishModal()" class="text-xs font-extrabold px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-400 transition">
+              Selesai 🏁
+            </button>
+          </div>
+
+          <!-- Legenda Warna -->
+          <div class="flex flex-wrap gap-3 text-xs font-bold text-slate-600 mb-3 pb-2.5 border-b border-slate-100">
+            <span class="flex items-center gap-1"><i class="w-3.5 h-3.5 rounded bg-sky-600 inline-block"></i> Aktif</span>
+            <span class="flex items-center gap-1"><i class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block"></i> Dijawab</span>
+            <span class="flex items-center gap-1"><i class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-300 inline-block"></i> Belum</span>
+          </div>
+
+          <!-- Pengelompokan Grid Nomor per Level -->
+          <div class="space-y-3 max-h-[380px] overflow-y-auto pr-1">
+            <div>
+              <p class="text-xs font-extrabold text-emerald-700 mb-1.5">Level 1 – Mudah (1–12)</p>
+              <div id="navGridLvl1" class="grid grid-cols-6 gap-1.5"></div>
+            </div>
+            <div>
+              <p class="text-xs font-extrabold text-sky-700 mb-1.5">Level 2 – Sedang (13–24)</p>
+              <div id="navGridLvl2" class="grid grid-cols-6 gap-1.5"></div>
+            </div>
+            <div>
+              <p class="text-xs font-extrabold text-amber-700 mb-1.5">Level 3 – Sulit (25–36)</p>
+              <div id="navGridLvl3" class="grid grid-cols-6 gap-1.5"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         VIEW 4: HALAMAN HASIL AKHIR (SERTIFIKAT PENGHARGAAN DIGITAL)
+         ========================================================== -->
+    <section id="viewResult" class="hidden animate-pop max-w-4xl mx-auto">
+      <div class="bg-white rounded-3xl border-4 border-amber-400 shadow-2xl overflow-hidden relative">
+        <!-- Bingkai Atas Sertifikat -->
+        <div class="bg-gradient-to-r from-emerald-700 via-teal-600 to-sky-700 text-white px-6 py-7 text-center relative">
+          <div class="inline-flex items-center gap-2 bg-amber-400 text-emerald-950 font-extrabold text-xs sm:text-sm px-4 py-1 rounded-full mb-2 shadow">
+            🏆 SERTIFIKAT PENGHARGAAN PETUALANG SEJARAH 🏆
+          </div>
+          <h2 class="font-heading text-2xl sm:text-4xl font-bold tracking-wide">
+            HASIL PETUALANGAN KUIS
+          </h2>
+          <p class="text-sky-100 font-semibold text-sm sm:text-base mt-1">
+            Dua Pemimpin Agung: Keteladanan Abu Bakar Ash-Shiddiq &amp; Umar bin Khattab
+          </p>
+        </div>
+
+        <div class="p-5 sm:p-8 lg:p-10 text-center space-y-6">
+          <!-- Bintang Penghargaan & Predikat -->
+          <div class="flex flex-col items-center">
+            <div id="resultStarsContainer" class="flex items-center justify-center gap-2 text-4xl sm:text-5xl mb-3 animate-star">
+              ⭐⭐⭐⭐⭐
+            </div>
+            <div id="resultPredicateBadge" class="px-6 py-2.5 rounded-2xl bg-amber-100 border-3 border-amber-400 font-heading text-2xl sm:text-4xl font-bold text-amber-900 shadow-sm">
+              SANGAT HEBAT!
+            </div>
+            <p class="mt-3 text-slate-600 font-bold text-base sm:text-lg">
+              Diberikan kepada Petualang Hebat:
+            </p>
+            <h3 id="resultStudentName" class="font-heading text-2xl sm:text-3xl font-bold text-emerald-800 border-b-3 border-dashed border-emerald-300 pb-1 px-6 mt-1">
+              Nama Peserta Didik
+            </h3>
+          </div>
+
+          <!-- Kartu Skor Utama & Statistik -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4">
+              <span class="block text-xs font-extrabold text-amber-800 uppercase">Skor Akhir</span>
+              <span id="resultTotalScore" class="font-heading text-2xl sm:text-3xl font-bold text-amber-600">0</span>
+              <span class="block text-xs font-bold text-slate-500">dari 540 Poin</span>
+            </div>
+            <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-4">
+              <span class="block text-xs font-extrabold text-sky-800 uppercase">Total Soal</span>
+              <span class="font-heading text-2xl sm:text-3xl font-bold text-sky-700">36</span>
+              <span class="block text-xs font-bold text-slate-500">Pertanyaan</span>
+            </div>
+            <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4">
+              <span class="block text-xs font-extrabold text-emerald-800 uppercase">Jawaban Benar</span>
+              <span id="resultCorrectCount" class="font-heading text-2xl sm:text-3xl font-bold text-emerald-600">0</span>
+              <span id="resultPercentage" class="block text-xs font-bold text-emerald-700">0% Akurat</span>
+            </div>
+            <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4">
+              <span class="block text-xs font-extrabold text-rose-800 uppercase">Jawaban Salah</span>
+              <span id="resultWrongCount" class="font-heading text-2xl sm:text-3xl font-bold text-rose-600">0</span>
+              <span class="block text-xs font-bold text-slate-500">Perlu Diperbaiki</span>
+            </div>
+          </div>
+
+          <!-- Rincian Pencapaian Per Level -->
+          <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 sm:p-5">
+            <h4 class="font-heading font-bold text-base sm:text-lg text-slate-800 mb-3">
+              📊 Rincian Pencapaian Tiap Level
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm font-bold">
+              <div class="bg-white border border-emerald-200 rounded-xl p-3 flex justify-between items-center">
+                <span class="text-emerald-800">Level 1 (Mudah)</span>
+                <span id="resLvl1Score" class="text-emerald-700 font-extrabold">0 / 120</span>
+              </div>
+              <div class="bg-white border border-sky-200 rounded-xl p-3 flex justify-between items-center">
+                <span class="text-sky-800">Level 2 (Sedang)</span>
+                <span id="resLvl2Score" class="text-sky-700 font-extrabold">0 / 180</span>
+              </div>
+              <div class="bg-white border border-amber-200 rounded-xl p-3 flex justify-between items-center">
+                <span class="text-amber-800">Level 3 (Sulit)</span>
+                <span id="resLvl3Score" class="text-amber-700 font-extrabold">0 / 240</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pesan Motivasi Sesuai Predikat -->
+          <div id="resultMotivationBox" class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-4 sm:p-5 text-sky-950 font-bold text-base sm:text-lg">
+            Pesan motivasi...
+          </div>
+
+          <!-- Pesan Penutup Wajib -->
+          <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 sm:p-5 text-emerald-950 font-semibold text-sm sm:text-base leading-relaxed italic">
+            "Selamat! Kamu telah menyelesaikan Kuis Jejak Cahaya di Tanah Makkah. Semoga kisah perjuangan dakwah Islam mengajarkan kita untuk selalu beriman, bersabar, saling mendukung, dan teguh dalam melakukan kebaikan."
+          </div>
+
+          <!-- Tombol Aksi Hasil Akhir -->
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+            <button
+              type="button"
+              onclick="openReviewPage()"
+              class="btn-adventure w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-sky-600 to-sky-700 hover:from-sky-700 hover:to-sky-800 text-white font-heading font-bold text-lg sm:text-xl flex items-center justify-center gap-2"
+            >
+              <span>📖</span>
+              <span>LIHAT PEMBAHASAN SOAL</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="retryQuiz()"
+              class="btn-adventure w-full sm:w-auto px-6 py-4 rounded-2xl bg-amber-400 hover:bg-amber-500 text-emerald-950 font-heading font-bold text-lg flex items-center justify-center gap-2"
+            >
+              <span>🔄</span>
+              <span>ULANGI KUIS</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="resetToHome()"
+              class="btn-adventure w-full sm:w-auto px-6 py-4 rounded-2xl bg-white border-2 border-slate-300 hover:bg-slate-100 text-slate-700 font-heading font-bold text-lg flex items-center justify-center gap-2"
+            >
+              <span>🏠</span>
+              <span>HALAMAN UTAMA</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         VIEW 5: HALAMAN PEMBAHASAN SOAL (TERKUNCI SEBELUM SELESAI)
+         ========================================================== -->
+    <section id="viewReview" class="hidden animate-pop space-y-6">
+      <!-- Header Pembahasan & Filter Level -->
+      <div class="bg-white rounded-3xl border-4 border-sky-300 p-5 sm:p-7 shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b-2 border-slate-100">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs uppercase">
+              Evaluasi &amp; Pembelajaran Mandiri
+            </span>
+            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-800 mt-1">
+              📖 Pembahasan Lengkap 36 Soal
+            </h2>
+            <p class="text-slate-600 font-semibold text-sm sm:text-base">
+              Pelajari kembali jawabanmu dan pahami kisah keteladanan Abu Bakar &amp; Umar bin Khattab!
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onclick="navigateTo('result')"
+            class="btn-adventure px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-bold text-base sm:text-lg shrink-0"
+          >
+            ← KEMBALI KE HASIL
+          </button>
+        </div>
+
+        <!-- Filter Level & Status -->
+        <div class="pt-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2" id="reviewLevelFilters">
+            <button type="button" onclick="setReviewLevelFilter('all')" data-lvl="all" class="review-lvl-btn px-4 py-2 rounded-xl font-bold text-sm bg-sky-600 text-white shadow-sm">
+              Semua Level (36)
+            </button>
+            <button type="button" onclick="setReviewLevelFilter(1)" data-lvl="1" class="review-lvl-btn px-4 py-2 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-emerald-100">
+              Level 1 – Mudah (1–12)
+            </button>
+            <button type="button" onclick="setReviewLevelFilter(2)" data-lvl="2" class="review-lvl-btn px-4 py-2 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-sky-100">
+              Level 2 – Sedang (13–24)
+            </button>
+            <button type="button" onclick="setReviewLevelFilter(3)" data-lvl="3" class="review-lvl-btn px-4 py-2 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-amber-100">
+              Level 3 – Sulit (25–36)
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <label for="reviewStatusSelect" class="text-xs sm:text-sm font-bold text-slate-600">Status:</label>
+            <select id="reviewStatusSelect" onchange="renderReviewList()" class="px-3.5 py-2 rounded-xl border-2 border-slate-300 bg-white font-bold text-sm text-slate-700 focus:border-sky-500 focus:outline-none">
+              <option value="all">Semua Jawaban</option>
+              <option value="correct">✅ Hanya Benar</option>
+              <option value="wrong">❌ Hanya Salah / Kosong</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daftar Kartu Pembahasan -->
+      <div id="reviewCardsContainer" class="space-y-4">
+        <!-- Di-render dinamis oleh JS -->
+      </div>
+
+      <!-- Tombol Kembali ke Hasil di Bawah -->
+      <div class="text-center pt-2 pb-6">
+        <button
+          type="button"
+          onclick="navigateTo('result')"
+          class="btn-adventure px-8 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-bold text-lg"
+        >
+          ← KEMBALI KE HASIL
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL KONFIRMASI SELESAI KUIS ==================== -->
+  <div id="finishModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border-4 border-amber-400 max-w-lg w-full p-6 sm:p-7 shadow-2xl animate-pop">
+      <div class="text-center">
+        <div id="finishModalIcon" class="w-16 h-16 mx-auto rounded-2xl bg-amber-100 text-4xl flex items-center justify-center mb-3">
+          🏁
+        </div>
+        <h3 class="font-heading text-2xl font-bold text-slate-800 mb-2">
+          Selesaikan Petualangan Kuis?
+        </h3>
+        <p id="finishModalSummary" class="text-slate-600 font-semibold text-base mb-4">
+          Kamu telah menjawab 36 dari 36 soal.
+        </p>
+
+        <!-- Kotak Peringatan Jika Masih Ada Soal Kosong -->
+        <div id="unansweredWarningBox" class="hidden text-left bg-rose-50 border-2 border-rose-300 rounded-2xl p-4 mb-5">
+          <p class="font-extrabold text-rose-800 text-sm sm:text-base mb-1.5">
+            ⚠️ Perhatian! Masih ada <span id="unansweredCountSpan">0</span> soal yang belum dijawab:
+          </p>
+          <div id="unansweredPills" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto pt-1">
+            <!-- Tombol nomor kosong untuk langsung melompat -->
+          </div>
+          <p class="text-xs font-bold text-rose-700 mt-2">
+            Klik nomor di atas jika ingin melengkapi jawabanmu terlebih dahulu.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 mt-2">
+          <button
+            type="button"
+            onclick="closeFinishModal()"
+            class="btn-adventure flex-1 py-3.5 px-4 rounded-2xl bg-sky-100 hover:bg-sky-200 border-2 border-sky-400 text-sky-900 font-heading font-bold text-base"
+          >
+            🔍 Periksa Lagi
+          </button>
+          <button
+            type="button"
+            onclick="submitQuiz()"
+            class="btn-adventure flex-1 py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-bold text-base"
+          >
+            ✅ Ya, Selesai &amp; Lihat Nilai!
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL KONFIRMASI KEMBALI KE BERANDA ==================== -->
+  <div id="homeConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border-4 border-sky-400 max-w-md w-full p-6 shadow-2xl animate-pop text-center">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-sky-100 text-3xl flex items-center justify-center mb-3">
+        🏠
+      </div>
+      <h3 class="font-heading text-xl sm:text-2xl font-bold text-slate-800 mb-2">
+        Kembali ke Halaman Utama?
+      </h3>
+      <p class="text-slate-600 font-semibold text-sm sm:text-base mb-5">
+        Jika kembali ke halaman utama sekarang, progres kuis yang sedang berjalan akan direset. Lanjutkan?
+      </p>
+      <div class="flex gap-3">
+        <button type="button" onclick="closeHomeModal()" class="btn-adventure flex-1 py-3 rounded-2xl bg-slate-100 text-slate-700 font-heading font-bold">
+          Batal
+        </button>
+        <button type="button" onclick="resetToHome()" class="btn-adventure flex-1 py-3 rounded-2xl bg-sky-600 text-white font-heading font-bold">
+          Ya, ke Beranda
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white/90 border-t-2 border-amber-200 py-4 px-4 text-center text-xs sm:text-sm font-bold text-slate-600">
+    <p>
+      🌟 <span class="text-emerald-800">DUA PEMIMPIN AGUNG</span> — Media Pembelajaran Interaktif Sejarah Islam SD
+    </p>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT LOGIKA KUIS LENGKAP ==================== -->
+  <script>
+    /**
+     * =========================================================================
+     * BANK DATA 36 SOAL PILIHAN GANDA
+     * Sumber: Dokumen Storyboard "MESIN WAKTU PERADABAN EPISODE 1 —
+     * JEJAK DUA PEMIMPIN AGUNG (Keteguhan Abu Bakar dan Keadilan Umar)"
+     * =========================================================================
+     * Level 1 (Nomor 1 - 12)  : Mudah  -> 10 poin/benar (Maks 120)
+     * Level 2 (Nomor 13 - 24) : Sedang -> 15 poin/benar (Maks 180)
+     * Level 3 (Nomor 25 - 36) : Sulit  -> 20 poin/benar (Maks 240)
+     */
+    const QUIZ_QUESTIONS = [
+      // ==================== LEVEL 1 — MUDAH (SOAL 1–12) ====================
+      {
+        id: 1,
+        level: 1,
+        points: 10,
+        question: "Khalifah pertama setelah Rasulullah saw. wafat adalah ....",
+        options: {
+          A: "Umar bin Khattab",
+          B: "Abu Bakar Ash-Shiddiq",
+          C: "Utsman bin Affan",
+          D: "Ali bin Abi Thalib"
+        },
+        answer: "B",
+        explanation: "Abu Bakar Ash-Shiddiq adalah sahabat dekat Rasulullah saw. yang menjadi khalifah pertama setelah Rasulullah saw. wafat."
+      },
+      {
+        id: 2,
+        level: 1,
+        points: 10,
+        question: "Abu Bakar Ash-Shiddiq memimpin umat Islam sebagai khalifah pada tahun ....",
+        options: {
+          A: "632–634 M",
+          B: "634–644 M",
+          C: "644–656 M",
+          D: "656–661 M"
+        },
+        answer: "A",
+        explanation: "Abu Bakar Ash-Shiddiq memimpin umat Islam selama sekitar dua tahun, yaitu pada tahun 632–634 Masehi."
+      },
+      {
+        id: 3,
+        level: 1,
+        points: 10,
+        question: "Kota yang menjadi pusat kehidupan dan pemerintahan umat Islam pada masa Khulafaurrasyidin adalah ....",
+        options: {
+          A: "Makkah",
+          B: "Madinah",
+          C: "Damaskus",
+          D: "Baghdad"
+        },
+        answer: "B",
+        explanation: "Pada tahun 632 Masehi setelah Rasulullah saw. wafat, Madinah menjadi pusat kehidupan dan pemerintahan umat Islam pada masa Khulafaurrasyidin."
+      },
+      {
+        id: 4,
+        level: 1,
+        points: 10,
+        question: "Sahabat yang mengusulkan pengumpulan ayat-ayat Al-Qur'an kepada Abu Bakar adalah ....",
+        options: {
+          A: "Zaid bin Tsabit",
+          B: "Umar bin Khattab",
+          C: "Khalid bin Walid",
+          D: "Abu Ubaidah"
+        },
+        answer: "B",
+        explanation: "Umar bin Khattab menyampaikan kekhawatiran mengenai terpeliharanya Al-Qur'an dan mengusulkan kepada Abu Bakar agar ayat-ayat Al-Qur'an dikumpulkan."
+      },
+      {
+        id: 5,
+        level: 1,
+        points: 10,
+        question: "Sahabat yang ditunjuk oleh Abu Bakar untuk melaksanakan tugas pengumpulan Al-Qur'an adalah ....",
+        options: {
+          A: "Ali bin Abi Thalib",
+          B: "Zaid bin Tsabit",
+          C: "Bilal bin Rabah",
+          D: "Salman Al-Farisi"
+        },
+        answer: "B",
+        explanation: "Abu Bakar menyetujui usulan Umar dan menunjuk Zaid bin Tsabit untuk melaksanakan pengumpulan ayat-ayat Al-Qur'an."
+      },
+      {
+        id: 6,
+        level: 1,
+        points: 10,
+        question: "Khalifah kedua dalam sejarah Khulafaurrasyidin yang menggantikan Abu Bakar adalah ....",
+        options: {
+          A: "Abu Bakar Ash-Shiddiq",
+          B: "Utsman bin Affan",
+          C: "Umar bin Khattab",
+          D: "Ali bin Abi Thalib"
+        },
+        answer: "C",
+        explanation: "Setelah Abu Bakar wafat pada tahun 634 M, kepemimpinan umat Islam dilanjutkan oleh Umar bin Khattab sebagai khalifah kedua."
+      },
+      {
+        id: 7,
+        level: 1,
+        points: 10,
+        question: "Umar bin Khattab memimpin umat Islam pada tahun ....",
+        options: {
+          A: "632–634 M",
+          B: "634–644 M",
+          C: "640–650 M",
+          D: "644–654 M"
+        },
+        answer: "B",
+        explanation: "Umar bin Khattab memimpin umat Islam selama sekitar sepuluh tahun, yaitu dari tahun 634 sampai 644 Masehi."
+      },
+      {
+        id: 8,
+        level: 1,
+        points: 10,
+        question: "Perang Riddah terjadi pada masa kepemimpinan khalifah ....",
+        options: {
+          A: "Umar bin Khattab",
+          B: "Utsman bin Affan",
+          C: "Abu Bakar Ash-Shiddiq",
+          D: "Ali bin Abi Thalib"
+        },
+        answer: "C",
+        explanation: "Perang Riddah adalah pergolakan yang terjadi pada masa pemerintahan khalifah pertama, Abu Bakar Ash-Shiddiq."
+      },
+      {
+        id: 9,
+        level: 1,
+        points: 10,
+        question: "Kalender Hijriah menggunakan sistem perhitungan peredaran ....",
+        options: {
+          A: "Matahari",
+          B: "Bulan",
+          C: "Bintang",
+          D: "Musim"
+        },
+        answer: "B",
+        explanation: "Kalender Hijriah menggunakan sistem lunar atau perhitungan berdasarkan peredaran bulan."
+      },
+      {
+        id: 10,
+        level: 1,
+        points: 10,
+        question: "Salah satu keteladanan utama yang menonjol dari kepemimpinan Umar bin Khattab adalah sikap ....",
+        options: {
+          A: "Sombong",
+          B: "Pilih kasih",
+          C: "Adil",
+          D: "Boros"
+        },
+        answer: "C",
+        explanation: "Umar bin Khattab sangat dikenal sebagai pemimpin yang adil, tidak pilih kasih, sederhana, dan bertanggung jawab kepada rakyatnya."
+      },
+      {
+        id: 11,
+        level: 1,
+        points: 10,
+        question: "Sikap yang mencerminkan keteladanan Abu Bakar Ash-Shiddiq adalah ....",
+        options: {
+          A: "Mudah menyerah",
+          B: "Teguh dalam kebenaran",
+          C: "Tidak bertanggung jawab",
+          D: "Mementingkan diri sendiri"
+        },
+        answer: "B",
+        explanation: "Abu Bakar Ash-Shiddiq mengajarkan keteguhan dalam kebenaran, menjaga persatuan umat, dan amanah dalam memimpin."
+      },
+      {
+        id: 12,
+        level: 1,
+        points: 10,
+        question: "Abu Bakar Ash-Shiddiq wafat dan mengakhiri masa kepemimpinannya pada tahun ....",
+        options: {
+          A: "632 M",
+          B: "633 M",
+          C: "634 M",
+          D: "644 M"
+        },
+        answer: "C",
+        explanation: "Pada tahun 634 Masehi, Abu Bakar Ash-Shiddiq wafat setelah memimpin sekitar dua tahun, kemudian kepemimpinan dilanjutkan oleh Umar bin Khattab."
+      },
+
+      // ==================== LEVEL 2 — SEDANG (SOAL 13–24) ====================
+      {
+        id: 13,
+        level: 2,
+        points: 15,
+        question: "Tempat sejumlah sahabat bermusyawarah membahas persoalan kepemimpinan umat Islam setelah Rasulullah saw. wafat adalah ....",
+        options: {
+          A: "Gua Hira",
+          B: "Saqifah Bani Sa'idah",
+          C: "Padang Arafah",
+          D: "Bukit Shafa"
+        },
+        answer: "B",
+        explanation: "Setelah Rasulullah saw. wafat, sejumlah sahabat berkumpul dan bermusyawarah di Saqifah Bani Sa'idah hingga Abu Bakar menerima baiat sebagai khalifah."
+      },
+      {
+        id: 14,
+        level: 2,
+        points: 15,
+        question: "Tantangan yang muncul pada masa Perang Riddah di pemerintahan Abu Bakar adalah adanya kelompok yang ....",
+        options: {
+          A: "Menolak kewajiban zakat dan mengikuti orang yang mengaku nabi",
+          B: "Membangun perpustakaan digital di Madinah",
+          C: "Menolak penggunaan kalender Hijriah",
+          D: "Memindahkan pusat pemerintahan ke Mesir"
+        },
+        answer: "A",
+        explanation: "Pada masa Abu Bakar, muncul pergolakan Perang Riddah karena ada kelompok yang menolak kewajiban zakat, memisahkan diri dari Madinah, dan mengikuti orang yang mengaku nabi."
+      },
+      {
+        id: 15,
+        level: 2,
+        points: 15,
+        question: "Peristiwa dalam rangkaian Perang Riddah yang menyebabkan banyak penghafal Al-Qur'an gugur adalah ....",
+        options: {
+          A: "Perang Badar",
+          B: "Perang Uhud",
+          C: "Perang Yamamah",
+          D: "Perang Khandaq"
+        },
+        answer: "C",
+        explanation: "Dalam rangkaian Perang Riddah terjadi Perang Yamamah, di mana banyak sahabat penghafal Al-Qur'an gugur sehingga memicu upaya pengumpulan Al-Qur'an."
+      },
+      {
+        id: 16,
+        level: 2,
+        points: 15,
+        question: "Bagaimana cara Zaid bin Tsabit melaksanakan pengumpulan ayat-ayat Al-Qur'an pada masa Abu Bakar?",
+        options: {
+          A: "Hanya mengandalkan ingatan satu orang saja",
+          B: "Mencocokkan catatan tertulis dan hafalan dengan sangat teliti dan hati-hati",
+          C: "Mencetak mushaf menggunakan mesin percetakan modern",
+          D: "Mengumpulkan cerita rakyat di pasar Madinah"
+        },
+        answer: "B",
+        explanation: "Zaid bin Tsabit mengumpulkan ayat-ayat Al-Qur'an dengan penuh kehati-hatian dengan memanfaatkan dan mencocokkan catatan tertulis serta hafalan para sahabat."
+      },
+      {
+        id: 17,
+        level: 2,
+        points: 15,
+        question: "Pernyataan yang benar tentang pengumpulan Al-Qur'an pada masa Abu Bakar adalah ....",
+        options: {
+          A: "Sama persis dengan proses standardisasi mushaf pada masa Utsman bin Affan",
+          B: "Berbeda tahap sejarahnya dengan standardisasi mushaf pada masa Utsman bin Affan",
+          C: "Dilakukan setelah Umar bin Khattab wafat",
+          D: "Dilakukan karena tidak ada satu pun sahabat yang hafal Al-Qur'an"
+        },
+        answer: "B",
+        explanation: "Pengumpulan lembaran Al-Qur'an pada masa Abu Bakar merupakan tahap awal pemeliharaan Al-Qur'an yang berbeda dari proses standardisasi mushaf pada masa Utsman bin Affan."
+      },
+      {
+        id: 18,
+        level: 2,
+        points: 15,
+        question: "Pada masa kepemimpinan Umar bin Khattab, wilayah pemerintahan Islam berkembang semakin luas hingga mencakup wilayah ....",
+        options: {
+          A: "Syam, Irak, dan Mesir",
+          B: "Spanyol, Tiongkok, dan Jepang",
+          C: "Madinah dan Makkah saja",
+          D: "India dan Australia"
+        },
+        answer: "A",
+        explanation: "Pada masa khalifah Umar bin Khattab, wilayah pemerintahan Islam berkembang luas ke berbagai daerah termasuk Syam, Irak, dan Mesir."
+      },
+      {
+        id: 19,
+        level: 2,
+        points: 15,
+        question: "Sistem administrasi dan pencatatan pemerintahan yang diperkuat pada masa Umar bin Khattab dikenal dengan istilah ....",
+        options: {
+          A: "Saqifah",
+          B: "Diwan",
+          C: "Hijrah",
+          D: "Baiat"
+        },
+        answer: "B",
+        explanation: "Salah satu perkembangan penting pada masa Umar adalah penguatan sistem diwan, yaitu sistem administrasi dan pencatatan pemerintahan agar pengelolaan wilayah tertib."
+      },
+      {
+        id: 20,
+        level: 2,
+        points: 15,
+        question: "Lembaga pengelolaan keuangan umat dan negara yang diperkuat pada masa Umar bin Khattab disebut ....",
+        options: {
+          A: "Baitulmal",
+          B: "Perpustakaan Digital",
+          C: "Pasar Tradisional",
+          D: "Saqifah Bani Sa'idah"
+        },
+        answer: "A",
+        explanation: "Baitulmal adalah lembaga pengelolaan keuangan umat yang diperkuat pada masa Umar agar harta negara dikelola dengan amanah dan bertanggung jawab."
+      },
+      {
+        id: 21,
+        level: 2,
+        points: 15,
+        question: "Titik awal perhitungan tahun pada kalender Hijriah yang ditetapkan pada masa Umar bin Khattab didasarkan pada peristiwa ....",
+        options: {
+          A: "Kelahiran Umar bin Khattab",
+          B: "Hijrah Nabi Muhammad saw. dari Makkah ke Madinah",
+          C: "Wafatnya Abu Bakar Ash-Shiddiq",
+          D: "Terjadinya Perang Yamamah"
+        },
+        answer: "B",
+        explanation: "Kalender Hijriah ditetapkan sebagai sistem penanggalan pemerintahan pada masa Umar dengan menjadikan peristiwa hijrah Nabi Muhammad saw. sebagai titik awal tahun 1 Hijriah."
+      },
+      {
+        id: 22,
+        level: 2,
+        points: 15,
+        question: "Umar bin Khattab wafat di Madinah setelah memimpin umat Islam selama sekitar sepuluh tahun pada tahun ....",
+        options: {
+          A: "632 M",
+          B: "634 M",
+          C: "640 M",
+          D: "644 M"
+        },
+        answer: "D",
+        explanation: "Umar bin Khattab memimpin dari tahun 634 M hingga wafat di Madinah pada tahun 644 Masehi."
+      },
+      {
+        id: 23,
+        level: 2,
+        points: 15,
+        question: "Bagaimana gaya hidup Umar bin Khattab saat menjabat sebagai pemimpin umat Islam?",
+        options: {
+          A: "Tinggal di istana mewah dengan pengawalan ketat",
+          B: "Hidup sederhana dan sangat memperhatikan kebutuhan masyarakat",
+          C: "Menggunakan harta negara untuk kepentingan pribadi",
+          D: "Tidak pernah berkeliling melihat keadaan rakyatnya"
+        },
+        answer: "B",
+        explanation: "Umar bin Khattab dikenal sebagai pemimpin yang sangat sederhana, tidak tinggal di istana mewah, dan selalu memikirkan kesejahteraan masyarakatnya."
+      },
+      {
+        id: 24,
+        level: 2,
+        points: 15,
+        question: "Dalam sistem peradilan pada masa Umar bin Khattab, keadilan ditegakkan dengan cara ....",
+        options: {
+          A: "Membela orang yang kaya dan berkuasa saja",
+          B: "Memberikan hak yang sama kepada setiap orang tanpa pilih kasih",
+          C: "Menghukum orang tanpa mendengarkan penjelasannya",
+          D: "Mengutamakan keluarga dan teman dekat"
+        },
+        answer: "B",
+        explanation: "Pada masa Umar, sistem peradilan ditegakkan secara adil tanpa memandang kekayaan atau kedudukan, sehingga semua warga memiliki kesempatan yang sama di hadapan hakim."
+      },
+
+      // ==================== LEVEL 3 — SULIT (SOAL 25–36) ====================
+      {
+        id: 25,
+        level: 3,
+        points: 20,
+        question: "Mengapa gugurnya banyak penghafal Al-Qur'an dalam Perang Yamamah mendorong Umar mengusulkan pengumpulan Al-Qur'an?",
+        options: {
+          A: "Karena khawatir ayat-ayat Al-Qur'an akan hilang jika tidak segera dihimpun dalam catatan yang terjaga",
+          B: "Karena masyarakat Madinah tidak suka membaca buku",
+          C: "Karena Al-Qur'an ingin diubah bahasanya",
+          D: "Karena ingin menggantikan kalender Hijriah"
+        },
+        answer: "A",
+        explanation: "Gugurnya banyak penghafal Al-Qur'an di Perang Yamamah menimbulkan kekhawatiran besar akan terpeliharanya Al-Qur'an, sehingga Umar mengusulkan agar ayat-ayat Al-Qur'an dikumpulkan dengan aman."
+      },
+      {
+        id: 26,
+        level: 3,
+        points: 20,
+        question: "Mengapa pemerintahan pada masa Umar bin Khattab membutuhkan penataan administrasi seperti sistem Diwan?",
+        options: {
+          A: "Karena wilayah pemerintahan Islam semakin luas sehingga perlu pencatatan, keuangan, dan peradilan yang teratur",
+          B: "Karena penduduk Madinah semakin sedikit",
+          C: "Karena tidak ada lagi kegiatan perdagangan di pasar",
+          D: "Karena Umar ingin mengurangi jumlah petugas pemerintahan"
+        },
+        answer: "A",
+        explanation: "Perluasan wilayah Islam ke Syam, Irak, dan Mesir membuat tanggung jawab semakin besar, sehingga dibutuhkan sistem pencatatan (diwan), Baitulmal, dan peradilan yang teratur."
+      },
+      {
+        id: 27,
+        level: 3,
+        points: 20,
+        question: "Perbedaan fokus keteladanan utama antara Abu Bakar Ash-Shiddiq dan Umar bin Khattab berdasarkan kisah sejarahnya adalah ....",
+        options: {
+          A: "Abu Bakar meneladankan keteguhan menjaga persatuan dan Al-Qur'an, sedangkan Umar meneladankan keadilan dan penataan pemerintahan",
+          B: "Abu Bakar meneladankan pembangunan istana, sedangkan Umar meneladankan kemewahan",
+          C: "Abu Bakar meneladankan sistem diwan, sedangkan Umar meneladankan Perang Riddah",
+          D: "Keduanya tidak memiliki perbedaan kontribusi dalam sejarah Islam"
+        },
+        answer: "A",
+        explanation: "Abu Bakar menonjol dalam keteguhan menjaga persatuan umat dan pengumpulan Al-Qur'an, sedangkan Umar menonjol dalam penegakan keadilan dan penataan administrasi pemerintahan."
+      },
+      {
+        id: 28,
+        level: 3,
+        points: 20,
+        question: "Apa persamaan nilai kepemimpinan yang diajarkan oleh Abu Bakar Ash-Shiddiq dan Umar bin Khattab?",
+        options: {
+          A: "Kepemimpinan adalah amanah besar untuk mengutamakan kepentingan umat dan menjaga kepercayaan",
+          B: "Pemimpin boleh bertindak sesuka hati tanpa aturan",
+          C: "Pemimpin harus menjauh dari kehidupan masyarakat",
+          D: "Jabatan pemimpin hanya untuk mencari keuntungan pribadi"
+        },
+        answer: "A",
+        explanation: "Baik Abu Bakar maupun Umar mengajarkan bahwa kepemimpinan adalah amanah yang harus dijalankan dengan penuh tanggung jawab demi kepentingan dan kesejahteraan umat."
+      },
+      {
+        id: 29,
+        level: 3,
+        points: 20,
+        question: "Mengapa seorang pemimpin harus berlaku adil kepada seluruh masyarakat seperti teladan Umar bin Khattab?",
+        options: {
+          A: "Agar hak setiap orang terlindungi, tercipta ketertiban, dan tidak terjadi pilih kasih dalam masyarakat",
+          B: "Agar pemimpin dipuji oleh orang-orang kaya saja",
+          C: "Agar teman dekat selalu mendapat hadiah lebih banyak",
+          D: "Agar masyarakat takut dan tidak berani berbicara"
+        },
+        answer: "A",
+        explanation: "Keadilan menjamin setiap orang memperoleh haknya secara seimbang tanpa memandang kedudukan atau kekayaan, sehingga masyarakat hidup tertib dan sejahtera."
+      },
+      {
+        id: 30,
+        level: 3,
+        points: 20,
+        question: "Jika kamu ditunjuk menjadi ketua kelompok di kelas, sikap yang mencerminkan keteladanan Umar bin Khattab adalah ....",
+        options: {
+          A: "Membagi tugas kelompok secara adil kepada semua anggota tanpa pilih kasih",
+          B: "Memberikan semua tugas berat kepada teman yang tidak akrab",
+          C: "Hanya mengajak teman dekat saja untuk berdiskusi",
+          D: "Membiarkan anggota kelompok bekerja tanpa pembagian tugas"
+        },
+        answer: "A",
+        explanation: "Meneladani keadilan Umar bin Khattab di sekolah dapat dimulai dari hal sederhana, seperti membagi tugas kelompok secara adil dan tidak pilih kasih."
+      },
+      {
+        id: 31,
+        level: 3,
+        points: 20,
+        question: "Contoh perilaku di sekolah yang mencerminkan keteguhan dalam kebenaran seperti Abu Bakar Ash-Shiddiq adalah ....",
+        options: {
+          A: "Tetap berkata jujur dan menaati tata tertib meskipun menghadapi kesulitan atau ajakan berbuat curang",
+          B: "Ikut menyontek saat ujian karena diajak teman satu bangku",
+          C: "Menyerah mengerjakan tugas kelompok ketika menemui soal yang sulit",
+          D: "Menyembunyikan kesalahan agar tidak ditegur guru"
+        },
+        answer: "A",
+        explanation: "Keteguhan Abu Bakar dalam kebenaran dapat dipraktikkan siswa dengan tetap jujur, teguh menjaga kebaikan, dan tidak mudah menyerah saat menghadapi tantangan."
+      },
+      {
+        id: 32,
+        level: 3,
+        points: 20,
+        question: "Sikap amanah dalam mengelola uang kas kelas yang sesuai dengan teladan pengelolaan Baitulmal pada masa Umar adalah ....",
+        options: {
+          A: "Mencatat pemasukan dan pengeluaran dengan jujur serta tidak menggunakannya untuk jajan pribadi",
+          B: "Memakai uang kas kelas untuk membeli mainan sendiri tanpa izin",
+          C: "Tidak perlu mencatat uang yang masuk agar lebih cepat",
+          D: "Membagikan uang kas hanya kepada sahabat dekat"
+        },
+        answer: "A",
+        explanation: "Seperti pengelolaan Baitulmal dan sistem pencatatan diwan pada masa Umar, bendahara atau pengelola keuangan harus jujur, tertib mencatat, dan tidak memakai harta bersama sesuka hati."
+      },
+      {
+        id: 33,
+        level: 3,
+        points: 20,
+        question: "Meskipun Abu Bakar memimpin hanya sekitar dua tahun (632–634 M), mengapa masa kepemimpinannya sangat berjasa bagi umat Islam?",
+        options: {
+          A: "Karena beliau berhasil menjaga persatuan umat dari perpecahan dan memulai pengumpulan Al-Qur'an",
+          B: "Karena beliau memperluas wilayah hingga ke benua Eropa",
+          C: "Karena beliau menetapkan kalender Masehi dan Hijriah",
+          D: "Karena beliau membangun banyak istana megah di Madinah"
+        },
+        answer: "A",
+        explanation: "Dalam waktu dua tahun yang singkat, Abu Bakar menghadapi tantangan berat dengan teguh, menjaga persatuan umat Islam, dan mewariskan pengumpulan Al-Qur'an."
+      },
+      {
+        id: 34,
+        level: 3,
+        points: 20,
+        question: "Mengapa penetapan kalender Hijriah pada masa Umar bin Khattab sangat penting bagi pemerintahan Islam?",
+        options: {
+          A: "Membantu penataan administrasi, surat-menyurat, dan pencatatan waktu peristiwa pemerintahan secara teratur",
+          B: "Untuk menggantikan fungsi Baitulmal dalam menyimpan harta",
+          C: "Untuk menentukan pemenang dalam Perang Yamamah",
+          D: "Untuk membatasi kegiatan perdagangan di pasar Madinah"
+        },
+        answer: "A",
+        explanation: "Penetapan kalender Hijriah sebagai sistem penanggalan pemerintahan memudahkan pencatatan dokumen administrasi negara secara rapi dan seragam."
+      },
+      {
+        id: 35,
+        level: 3,
+        points: 20,
+        question: "Hikmah utama mempelajari sejarah kisah Abu Bakar Ash-Shiddiq dan Umar bin Khattab bagi pelajar adalah ....",
+        options: {
+          A: "Tidak sekadar menghafal nama tokoh, tetapi meneladani keteguhan, amanah, keadilan, dan tanggung jawab dalam kehidupan sehari-hari",
+          B: "Hanya untuk mengetahui tahun lahir dan wafat tokoh sejarah saja",
+          C: "Agar bisa membanggakan diri di depan teman-teman",
+          D: "Supaya hafal letak seluruh gurun di Jazirah Arab"
+        },
+        answer: "A",
+        explanation: "Sejarah bukan sekadar mengingat siapa tokohnya, tetapi memahami perjuangannya, mengambil keteladanannya, dan mempraktikkan kebaikannya dalam kehidupan sehari-hari."
+      },
+      {
+        id: 36,
+        level: 3,
+        points: 20,
+        question: "Urutan peristiwa sejarah yang benar setelah wafatnya Rasulullah saw. adalah ....",
+        options: {
+          A: "Musyawarah di Saqifah → Kepemimpinan Abu Bakar → Pengumpulan Al-Qur'an → Kepemimpinan Umar bin Khattab",
+          B: "Kepemimpinan Umar bin Khattab → Perang Riddah → Kepemimpinan Abu Bakar → Pengumpulan Al-Qur'an",
+          C: "Pengumpulan Al-Qur'an → Musyawarah di Saqifah → Kepemimpinan Umar → Kepemimpinan Abu Bakar",
+          D: "Penetapan Kalender Hijriah → Perang Yamamah → Kepemimpinan Abu Bakar → Musyawarah di Saqifah"
+        },
+        answer: "A",
+        explanation: "Setelah Rasulullah saw. wafat (632 M), para sahabat bermusyawarah di Saqifah Bani Sa'idah, Abu Bakar menjadi khalifah pertama dan mengumpulkan Al-Qur'an, lalu pada 634 M dilanjutkan oleh Umar bin Khattab."
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * STATE APLIKASI & PENYIMPANAN SESI
+     * =========================================================================
+     */
+    const STORAGE_KEY = "dua_pemimpin_agung_quiz_state_v1";
+
+    let appState = {
+      studentName: "",
+      currentView: "home", // 'home' | 'levels' | 'quiz' | 'result' | 'review'
+      currentQuestionIndex: 0, // 0 .. 35
+      answers: {}, // { [questionId]: 'A' | 'B' | 'C' | 'D' }
+      isCompleted: false,
+      soundEnabled: true,
+      reviewLevelFilter: "all"
+    };
+
+    /**
+     * =========================================================================
+     * WEB AUDIO API SOUND ENGINE (TANPA FILE EKSTERNAL)
+     * =========================================================================
+     */
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (!appState.soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+
+        if (type === "click") {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } else if (type === "select") {
+          // Nada ceria dua ketukan lembut saat memilih opsi
+          [523.25, 659.25].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+            gain.gain.setValueAtTime(0.14, now + idx * 0.07);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.14);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.07);
+            osc.stop(now + idx * 0.07 + 0.14);
+          });
+        } else if (type === "level") {
+          // Arpeggio petualangan naik
+          [440, 554.37, 659.25, 880].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.13, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.18);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.18);
+          });
+        } else if (type === "finish") {
+          // Fanfare kemenangan ramah anak
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+            gain.gain.setValueAtTime(0.18, now + idx * 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.35);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.12);
+            osc.stop(now + idx * 0.12 + 0.35);
+          });
+        }
+      } catch (e) {
+        // Abaikan jika browser memblokir autoplay audio
+      }
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      updateSoundUI();
+      if (appState.soundEnabled) playSound("click");
+      saveSession();
+    }
+
+    function updateSoundUI() {
+      const icon = document.getElementById("soundIcon");
+      const label = document.getElementById("soundLabel");
+      const btn = document.getElementById("soundToggleBtn");
+
+      if (appState.soundEnabled) {
+        icon.textContent = "🔊";
+        label.textContent = "Suara: ON";
+        btn.classList.remove("bg-slate-100", "border-slate-300", "text-slate-600");
+        btn.classList.add("bg-emerald-50", "border-emerald-400", "text-emerald-800");
+      } else {
+        icon.textContent = "🔇";
+        label.textContent = "Suara: OFF";
+        btn.classList.remove("bg-emerald-50", "border-emerald-400", "text-emerald-800");
+        btn.classList.add("bg-slate-100", "border-slate-300", "text-slate-600");
+      }
+    }
+
+    /**
+     * =========================================================================
+     * PENYIMPANAN SESI SEMENTARA (SESSION STORAGE)
+     * =========================================================================
+     */
+    function saveSession() {
+      try {
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        // Fallback aman jika sessionStorage dibatasi
+      }
+    }
+
+    function loadSession() {
+      try {
+        const raw = sessionStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = { ...appState, ...parsed };
+        }
+      } catch (e) {
+        // Gunakan state awal default
+      }
+    }
+
+    /**
+     * =========================================================================
+     * NAVIGASI ANTAR HALAMAN (SPA)
+     * =========================================================================
+     */
+    function navigateTo(viewName) {
+      // Perlindungan: Pembahasan soal terkunci sebelum kuis selesai
+      if (viewName === "review" && !appState.isCompleted) {
+        return;
+      }
+
+      appState.currentView = viewName;
+      saveSession();
+
+      const views = ["viewHome", "viewLevels", "viewQuiz", "viewResult", "viewReview"];
+      views.forEach((id) => {
+        document.getElementById(id).classList.add("hidden");
+      });
+
+      const headerBadge = document.getElementById("headerStudentBadge");
+      const headerMapBtn = document.getElementById("headerMapBtn");
+
+      if (viewName === "home") {
+        document.getElementById("viewHome").classList.remove("hidden");
+        headerBadge.classList.add("hidden");
+        headerMapBtn.classList.add("hidden");
+        stopConfetti();
+      } else {
+        headerBadge.classList.remove("hidden");
+        headerBadge.classList.add("flex");
+        document.getElementById("headerStudentName").textContent = appState.studentName;
+
+        if (viewName === "levels") {
+          document.getElementById("viewLevels").classList.remove("hidden");
+          headerMapBtn.classList.add("hidden");
+          renderLevelsView();
+        } else if (viewName === "quiz") {
+          document.getElementById("viewQuiz").classList.remove("hidden");
+          headerMapBtn.classList.remove("hidden");
+          headerMapBtn.classList.add("flex");
+          renderQuizQuestion();
+        } else if (viewName === "result") {
+          document.getElementById("viewResult").classList.remove("hidden");
+          headerMapBtn.classList.add("hidden");
+          renderResultPage();
+        } else if (viewName === "review") {
+          document.getElementById("viewReview").classList.remove("hidden");
+          headerMapBtn.classList.add("hidden");
+          stopConfetti();
+          renderReviewList();
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /**
+     * =========================================================================
+     * LOGIKA HALAMAN PEMBUKA (HOME)
+     * =========================================================================
+     */
+    function clearNameError() {
+      document.getElementById("nameErrorMsg").classList.add("hidden");
+    }
+
+    function startAdventure() {
+      const input = document.getElementById("studentNameInput");
+      const nameVal = input.value.trim();
+
+      if (!nameVal) {
+        document.getElementById("nameErrorMsg").classList.remove("hidden");
+        input.focus();
+        return;
+      }
+
+      appState.studentName = nameVal;
+      playSound("level");
+      navigateTo("levels");
+    }
+
+    function confirmGoHome() {
+      if (appState.currentView === "home") return;
+      playSound("click");
+      document.getElementById("homeConfirmModal").classList.remove("hidden");
+    }
+
+    function closeHomeModal() {
+      playSound("click");
+      document.getElementById("homeConfirmModal").classList.add("hidden");
+    }
+
+    function resetToHome() {
+      playSound("click");
+      closeHomeModal();
+      stopConfetti();
+      appState.currentQuestionIndex = 0;
+      appState.answers = {};
+      appState.isCompleted = false;
+      appState.reviewLevelFilter = "all";
+      saveSession();
+      document.getElementById("studentNameInput").value = appState.studentName;
+      navigateTo("home");
+    }
+
+    /**
+     * =========================================================================
+     * LOGIKA PETA LEVEL (3 LEVEL)
+     * =========================================================================
+     */
+    function getLevelStats(levelNum) {
+      const levelQs = QUIZ_QUESTIONS.filter((q) => q.level === levelNum);
+      const answered = levelQs.filter((q) => Boolean(appState.answers[q.id])).length;
+      return { total: levelQs.length, answered };
+    }
+
+    function renderLevelsView() {
+      document.getElementById("levelStudentName").textContent = appState.studentName;
+
+      const totalAnswered = Object.keys(appState.answers).length;
+      document.getElementById("totalAnsweredBadge").textContent = `${totalAnswered} / 36`;
+      document.getElementById("totalLevelProgressBar").style.width = `${Math.round((totalAnswered / 36) * 100)}%`;
+
+      [1, 2, 3].forEach((lvl) => {
+        const stats = getLevelStats(lvl);
+        document.getElementById(`lvl${lvl}CountText`).textContent = `${stats.answered} / ${stats.total} Selesai`;
+        document.getElementById(`lvl${lvl}ProgressBar`).style.width = `${Math.round((stats.answered / stats.total) * 100)}%`;
+      });
+    }
+
+    function jumpToQuestion(index) {
+      playSound("level");
+      appState.currentQuestionIndex = index;
+      navigateTo("quiz");
+    }
+
+    function continueQuiz() {
+      // Cari soal pertama yang belum dijawab, jika semua sudah maka ke soal aktif terakhir
+      const firstUnansweredIdx = QUIZ_QUESTIONS.findIndex((q) => !appState.answers[q.id]);
+      if (firstUnansweredIdx !== -1) {
+        appState.currentQuestionIndex = firstUnansweredIdx;
+      }
+      playSound("level");
+      navigateTo("quiz");
+    }
+
+    /**
+     * =========================================================================
+     * LOGIKA HALAMAN SOAL INTERAKTIF (1 SOAL PER HALAMAN)
+     * =========================================================================
+     */
+    function getLevelMeta(level) {
+      if (level === 1) {
+        return {
+          badge: "LEVEL 1 – MUDAH (+10 Poin)",
+          theme: "Gerbang Awal Petualangan",
+          badgeClass: "bg-emerald-100 text-emerald-800"
+        };
+      }
+      if (level === 2) {
+        return {
+          badge: "LEVEL 2 – SEDANG (+15 Poin)",
+          theme: "Menjelajahi Jejak Dakwah",
+          badgeClass: "bg-sky-100 text-sky-800"
+        };
+      }
+      return {
+        badge: "LEVEL 3 – SULIT (+20 Poin)",
+        theme: "Tantangan Petualang Sejarah Islam",
+        badgeClass: "bg-amber-100 text-amber-900"
+      };
+    }
+
+    function renderQuizQuestion() {
+      const idx = appState.currentQuestionIndex;
+      const q = QUIZ_QUESTIONS[idx];
+      const meta = getLevelMeta(q.level);
+      const totalAnswered = Object.keys(appState.answers).length;
+
+      // Update Header Soal
+      const badgeEl = document.getElementById("quizLevelBadge");
+      badgeEl.textContent = meta.badge;
+      badgeEl.className = `px-3.5 py-1.5 rounded-full font-extrabold text-xs sm:text-sm ${meta.badgeClass}`;
+
+      document.getElementById("quizThemeBadge").textContent = meta.theme;
+      document.getElementById("quizAnsweredCounter").textContent = `${totalAnswered}/36`;
+      document.getElementById("quizProgressBar").style.width = `${Math.round((totalAnswered / 36) * 100)}%`;
+
+      document.getElementById("questionNumberLabel").textContent = `Soal ${q.id} dari 36`;
+      document.getElementById("questionPointLabel").textContent = `Nilai: ${q.points} Poin`;
+      document.getElementById("questionText").textContent = q.question;
+
+      // Render 4 Pilihan Jawaban (A, B, C, D)
+      const optionsContainer = document.getElementById("optionsContainer");
+      optionsContainer.innerHTML = "";
+      const selectedOption = appState.answers[q.id];
+
+      ["A", "B", "C", "D"].forEach((letter) => {
+        const isSelected = selectedOption === letter;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.onclick = () => selectAnswer(q.id, letter);
+        btn.className = `option-card w-full text-left p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3 cursor-pointer ${
+          isSelected
+            ? "selected"
+            : "bg-white border-slate-200 text-slate-800"
+        }`;
+
+        btn.innerHTML = `
+          <div class="flex items-center gap-3.5 sm:gap-4">
+            <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl font-heading font-bold text-lg sm:text-xl flex items-center justify-center shrink-0 transition-colors ${
+              isSelected
+                ? "bg-emerald-600 text-white shadow-xs"
+                : "bg-sky-100 text-sky-900"
+            }">
+              ${letter}
+            </span>
+            <span class="font-bold text-base sm:text-lg leading-snug ${
+              isSelected ? "text-emerald-950" : "text-slate-800"
+            }">
+              ${q.options[letter]}
+            </span>
+          </div>
+          <span class="w-8 h-8 rounded-full flex items-center justify-center font-extrabold text-lg shrink-0 ${
+            isSelected
+              ? "bg-emerald-600 text-white"
+              : "border-2 border-slate-200 text-transparent"
+          }">
+            ✓
+          </span>
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      // Tombol Sebelumnya / Berikutnya / Selesaikan Kuis
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const finishBtn = document.getElementById("finishBtn");
+
+      prevBtn.disabled = idx === 0;
+
+      if (idx === QUIZ_QUESTIONS.length - 1) {
+        nextBtn.classList.add("hidden");
+        finishBtn.classList.remove("hidden");
+        finishBtn.classList.add("flex");
+      } else {
+        nextBtn.classList.remove("hidden");
+        finishBtn.classList.add("hidden");
+        finishBtn.classList.remove("flex");
+      }
+
+      renderNavigatorGrids();
+    }
+
+    function selectAnswer(questionId, optionLetter) {
+      appState.answers[questionId] = optionLetter;
+      playSound("select");
+      saveSession();
+      renderQuizQuestion();
+    }
+
+    function prevQuestion() {
+      if (appState.currentQuestionIndex > 0) {
+        playSound("click");
+        appState.currentQuestionIndex--;
+        saveSession();
+        renderQuizQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (appState.currentQuestionIndex < QUIZ_QUESTIONS.length - 1) {
+        const prevLvl = QUIZ_QUESTIONS[appState.currentQuestionIndex].level;
+        appState.currentQuestionIndex++;
+        const nextLvl = QUIZ_QUESTIONS[appState.currentQuestionIndex].level;
+
+        playSound(prevLvl !== nextLvl ? "level" : "click");
+        saveSession();
+        renderQuizQuestion();
+      }
+    }
+
+    function renderNavigatorGrids() {
+      const containers = {
+        1: document.getElementById("navGridLvl1"),
+        2: document.getElementById("navGridLvl2"),
+        3: document.getElementById("navGridLvl3")
+      };
+
+      containers[1].innerHTML = "";
+      containers[2].innerHTML = "";
+      containers[3].innerHTML = "";
+
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        const isCurrent = idx === appState.currentQuestionIndex;
+        const isAnswered = Boolean(appState.answers[q.id]);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = q.id;
+        btn.onclick = () => {
+          playSound("click");
+          appState.currentQuestionIndex = idx;
+          saveSession();
+          renderQuizQuestion();
+        };
+
+        let styleClass = "bg-slate-100 text-slate-700 border border-slate-300 hover:bg-sky-50";
+        if (isCurrent) {
+          styleClass = "bg-sky-600 text-white border-2 border-amber-300 ring-2 ring-sky-300 scale-105";
+        } else if (isAnswered) {
+          styleClass = "bg-emerald-500 text-white border border-emerald-600";
+        }
+
+        btn.className = `h-9 rounded-xl font-extrabold text-xs sm:text-sm transition cursor-pointer ${styleClass}`;
+        containers[q.level].appendChild(btn);
+      });
+    }
+
+    /**
+     * =========================================================================
+     * KONFIRMASI PENYELESAIAN KUIS & PERINGATAN SOAL KOSONG
+     * =========================================================================
+     */
+    function openFinishModal() {
+      playSound("click");
+      const unanswered = QUIZ_QUESTIONS.filter((q) => !appState.answers[q.id]);
+      const answeredCount = 36 - unanswered.length;
+
+      document.getElementById("finishModalSummary").textContent =
+        `Kamu telah menjawab ${answeredCount} dari 36 soal.`;
+
+      const warningBox = document.getElementById("unansweredWarningBox");
+      const pillsContainer = document.getElementById("unansweredPills");
+
+      if (unanswered.length > 0) {
+        warningBox.classList.remove("hidden");
+        document.getElementById("unansweredCountSpan").textContent = unanswered.length;
+        pillsContainer.innerHTML = "";
+
+        unanswered.forEach((q) => {
+          const pill = document.createElement("button");
+          pill.type = "button";
+          pill.textContent = `No. ${q.id}`;
+          pill.onclick = () => {
+            closeFinishModal();
+            jumpToQuestion(q.id - 1);
+          };
+          pill.className =
+            "px-2.5 py-1 rounded-lg bg-white hover:bg-rose-100 border border-rose-300 text-rose-800 font-extrabold text-xs cursor-pointer";
+          pillsContainer.appendChild(pill);
+        });
+      } else {
+        warningBox.classList.add("hidden");
+      }
+
+      document.getElementById("finishModal").classList.remove("hidden");
+    }
+
+    function closeFinishModal() {
+      playSound("click");
+      document.getElementById("finishModal").classList.add("hidden");
+    }
+
+    function submitQuiz() {
+      closeFinishModal();
+      appState.isCompleted = true;
+      saveSession();
+      playSound("finish");
+      navigateTo("result");
+    }
+
+    /**
+     * =========================================================================
+     * SISTEM PENILAIAN OTOMATIS & HALAMAN HASIL AKHIR
+     * =========================================================================
+     */
+    function calculateScore() {
+      let totalScore = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+      const levelScores = { 1: 0, 2: 0, 3: 0 };
+
+      QUIZ_QUESTIONS.forEach((q) => {
+        const userAns = appState.answers[q.id];
+        if (userAns && userAns === q.answer) {
+          totalScore += q.points;
+          levelScores[q.level] += q.points;
+          correctCount++;
+        } else {
+          wrongCount++;
+        }
+      });
+
+      const percentage = Math.round((correctCount / QUIZ_QUESTIONS.length) * 100);
+
+      // Kategori Predikat Sesuai Ketentuan Mutlak:
+      // 450–540 = SANGAT HEBAT!
+      // 350–449 = HEBAT!
+      // 250–349 = TERUS BERLATIH!
+      // < 250   = SEMANGAT BELAJAR LAGI!
+      let predicate = "";
+      let stars = "";
+      let motivation = "";
+      let badgeStyle = "";
+
+      if (totalScore >= 450) {
+        predicate = "SANGAT HEBAT!";
+        stars = "⭐⭐⭐⭐⭐";
+        motivation =
+          "Masyaallah, luar biasa! Pemahamanmu tentang kisah keteladanan Abu Bakar Ash-Shiddiq dan Umar bin Khattab sangat mengagumkan. Pertahankan semangat belajarmu!";
+        badgeStyle = "bg-amber-100 border-amber-400 text-amber-900";
+      } else if (totalScore >= 350) {
+        predicate = "HEBAT!";
+        stars = "⭐⭐⭐⭐";
+        motivation =
+          "Hebat sekali, Petualang Cilik! Kamu sudah memahami sebagian besar kisah keteladanan dua khalifah agung. Ayo buka pembahasan soal agar semakin sempurna!";
+        badgeStyle = "bg-emerald-100 border-emerald-400 text-emerald-900";
+      } else if (totalScore >= 250) {
+        predicate = "TERUS BERLATIH!";
+        stars = "⭐⭐⭐";
+        motivation =
+          "Bagus, kamu sudah berusaha menyelesaikan petualangan ini! Yuk baca kembali pembahasan soal agar kamu makin paham kisah Abu Bakar dan Umar bin Khattab.";
+        badgeStyle = "bg-sky-100 border-sky-400 text-sky-900";
+      } else {
+        predicate = "SEMANGAT BELAJAR LAGI!";
+        stars = "⭐⭐";
+        motivation =
+          "Jangan berkecil hati, Petualang Cilik! Setiap petualang hebat belajar dari latihan. Buka menu Pembahasan Soal dan coba ulangi kuisnya ya!";
+        badgeStyle = "bg-rose-100 border-rose-300 text-rose-900";
+      }
+
+      return {
+        totalScore,
+        correctCount,
+        wrongCount,
+        percentage,
+        levelScores,
+        predicate,
+        stars,
+        motivation,
+        badgeStyle
+      };
+    }
+
+    function renderResultPage() {
+      const res = calculateScore();
+
+      document.getElementById("resultStudentName").textContent = appState.studentName;
+      document.getElementById("resultTotalScore").textContent = res.totalScore;
+      document.getElementById("resultCorrectCount").textContent = res.correctCount;
+      document.getElementById("resultWrongCount").textContent = res.wrongCount;
+      document.getElementById("resultPercentage").textContent = `${res.percentage}% Benar`;
+
+      document.getElementById("resLvl1Score").textContent = `${res.levelScores[1]} / 120 Poin`;
+      document.getElementById("resLvl2Score").textContent = `${res.levelScores[2]} / 180 Poin`;
+      document.getElementById("resLvl3Score").textContent = `${res.levelScores[3]} / 240 Poin`;
+
+      document.getElementById("resultStarsContainer").textContent = res.stars;
+      const predBadge = document.getElementById("resultPredicateBadge");
+      predBadge.textContent = res.predicate;
+      predBadge.className = `px-6 py-2.5 rounded-2xl border-3 font-heading text-2xl sm:text-4xl font-bold shadow-sm ${res.badgeStyle}`;
+
+      document.getElementById("resultMotivationBox").textContent = res.motivation;
+
+      // Jalankan Confetti jika skor 450–540 (SANGAT HEBAT!)
+      if (res.totalScore >= 450) {
+        startConfetti();
+      } else {
+        stopConfetti();
+      }
+    }
+
+    function retryQuiz() {
+      playSound("level");
+      stopConfetti();
+      appState.answers = {};
+      appState.currentQuestionIndex = 0;
+      appState.isCompleted = false;
+      appState.reviewLevelFilter = "all";
+      saveSession();
+      navigateTo("levels");
+    }
+
+    /**
+     * =========================================================================
+     * HALAMAN PEMBAHASAN SOAL (TERKUNCI SEBELUM KUIS SELESAI)
+     * =========================================================================
+     */
+    function openReviewPage() {
+      if (!appState.isCompleted) return;
+      playSound("click");
+      navigateTo("review");
+    }
+
+    function setReviewLevelFilter(lvl) {
+      playSound("click");
+      appState.reviewLevelFilter = lvl;
+
+      document.querySelectorAll(".review-lvl-btn").forEach((btn) => {
+        const btnLvl = btn.getAttribute("data-lvl");
+        if (String(btnLvl) === String(lvl)) {
+          btn.className =
+            "review-lvl-btn px-4 py-2 rounded-xl font-bold text-sm bg-sky-600 text-white shadow-sm";
+        } else {
+          btn.className =
+            "review-lvl-btn px-4 py-2 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-sky-100";
+        }
+      });
+
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const container = document.getElementById("reviewCardsContainer");
+      const statusFilter = document.getElementById("reviewStatusSelect").value;
+      const levelFilter = appState.reviewLevelFilter;
+
+      const filtered = QUIZ_QUESTIONS.filter((q) => {
+        const userAns = appState.answers[q.id];
+        const isCorrect = userAns === q.answer;
+
+        const passLevel = levelFilter === "all" || q.level === Number(levelFilter);
+        const passStatus =
+          statusFilter === "all" ||
+          (statusFilter === "correct" && isCorrect) ||
+          (statusFilter === "wrong" && !isCorrect);
+
+        return passLevel && passStatus;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl border-3 border-slate-200 p-8 text-center">
+            <p class="text-3xl mb-2">🔍</p>
+            <p class="font-heading text-xl font-bold text-slate-700">Tidak ada soal pada filter ini.</p>
+            <p class="text-slate-500 font-semibold text-sm mt-1">Coba pilih filter level atau status lainnya.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((q) => {
+          const userAns = appState.answers[q.id];
+          const isCorrect = userAns === q.answer;
+          const meta = getLevelMeta(q.level);
+
+          const userAnsText = userAns
+            ? `${userAns}. ${q.options[userAns]}`
+            : "Tidak dijawab (Kosong)";
+          const correctAnsText = `${q.answer}. ${q.options[q.answer]}`;
+
+          return `
+            <article class="bg-white rounded-3xl border-3 ${
+              isCorrect ? "border-emerald-400" : "border-rose-300"
+            } p-5 sm:p-6 shadow-md">
+              <!-- Baris Atas: Nomor, Level, Status Benar/Salah -->
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-3.5 py-1 rounded-xl bg-slate-800 text-white font-heading font-bold text-sm">
+                    Soal No. ${q.id}
+                  </span>
+                  <span class="px-3 py-1 rounded-xl font-extrabold text-xs ${meta.badgeClass}">
+                    ${meta.badge}
+                  </span>
+                </div>
+
+                <span class="px-4 py-1.5 rounded-full font-extrabold text-xs sm:text-sm flex items-center gap-1.5 ${
+                  isCorrect
+                    ? "bg-emerald-100 text-emerald-800 border border-emerald-400"
+                    : "bg-rose-100 text-rose-800 border border-rose-400"
+                }">
+                  <span>${isCorrect ? "✅" : "❌"}</span>
+                  <span>${isCorrect ? `BENAR (+${q.points} Poin)` : "SALAH (0 Poin)"}</span>
+                </span>
+              </div>
+
+              <!-- Pertanyaan -->
+              <h3 class="font-bold text-base sm:text-lg text-slate-800 mb-4 leading-relaxed">
+                ${q.question}
+              </h3>
+
+              <!-- Perbandingan Jawaban Siswa vs Kunci Jawaban -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4 text-sm sm:text-base">
+                <div class="p-3.5 rounded-2xl border-2 ${
+                  isCorrect
+                    ? "bg-emerald-50 border-emerald-300 text-emerald-950"
+                    : "bg-rose-50 border-rose-300 text-rose-950"
+                }">
+                  <span class="block text-xs font-extrabold uppercase opacity-75 mb-0.5">
+                    Jawaban Kamu:
+                  </span>
+                  <span class="font-bold">${userAnsText}</span>
+                </div>
+
+                <div class="p-3.5 rounded-2xl border-2 bg-emerald-50 border-emerald-400 text-emerald-950">
+                  <span class="block text-xs font-extrabold uppercase text-emerald-700 mb-0.5">
+                    Kunci Jawaban Benar:
+                  </span>
+                  <span class="font-bold">${correctAnsText}</span>
+                </div>
+              </div>
+
+              <!-- Kotak Pembahasan -->
+              <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 text-sky-950">
+                <p class="font-extrabold text-xs sm:text-sm uppercase text-sky-700 mb-1 flex items-center gap-1.5">
+                  <span>💡</span>
+                  <span>Pembahasan Sejarah:</span>
+                </p>
+                <p class="font-semibold text-sm sm:text-base leading-relaxed">
+                  ${q.explanation}
+                </p>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    /**
+     * =========================================================================
+     * ANIMASI CONFETTI UNTUK HASIL SANGAT HEBAT (450–540)
+     * =========================================================================
+     */
+    let confettiAnimId = null;
+
+    function startConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      canvas.classList.remove("hidden");
+      const ctx = canvas.getContext("2d");
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+
+      const colors = ["#F59E0B", "#10B981", "#0EA5E9", "#FBBF24", "#EC4899"];
+      const particles = Array.from({ length: 95 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 10 + 6,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: Math.random() * 3 + 2,
+        speedX: Math.random() * 2 - 1,
+        angle: Math.random() * 360,
+        spin: Math.random() * 6 - 3
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.angle += p.spin;
+          if (p.y > canvas.height) {
+            p.y = -15;
+            p.x = Math.random() * canvas.width;
+          }
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+
+        frames++;
+        if (frames < 420) {
+          confettiAnimId = requestAnimationFrame(draw);
+        } else {
+          stopConfetti();
+        }
+      }
+
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+      confettiAnimId = requestAnimationFrame(draw);
+    }
+
+    function stopConfetti() {
+      if (confettiAnimId) {
+        cancelAnimationFrame(confettiAnimId);
+        confettiAnimId = null;
+      }
+      const canvas = document.getElementById("confettiCanvas");
+      canvas.classList.add("hidden");
+    }
+
+    /**
+     * =========================================================================
+     * INISIALISASI SAAT HALAMAN DIMUAT
+     * =========================================================================
+     */
+    window.addEventListener("DOMContentLoaded", () => {
+      loadSession();
+      updateSoundUI();
+
+      if (appState.studentName) {
+        document.getElementById("studentNameInput").value = appState.studentName;
+      }
+
+      // Pulihkan tampilan terakhir dalam sesi jika nama sudah diisi
+      if (appState.studentName && appState.currentView !== "home") {
+        if (appState.currentView === "review" && !appState.isCompleted) {
+          navigateTo("levels");
+        } else {
+          navigateTo(appState.currentView);
+        }
+      } else {
+        navigateTo("home");
+      }
+    });
+  </script>
+</body>
+</html>
